@@ -78,3 +78,23 @@ describe('December price list — bundled fallback', () => {
     expect(bundled.get('GTT PURPLE')?.vial).toBe(455)
   })
 })
+
+/**
+ * Journey: As the shop owner, I want the two glutathiones listed under the
+ * sheet's names, so a customer can tell FUAN from PURPLE without the code.
+ */
+describe('Glutathione display names (migration 0013)', () => {
+  const NAMES = [
+    ['GTT FUAN', 'FUAN - Glutathione 1500mg'],
+    ['GTT PURPLE', 'PURPLE - Glutathione 1500mg'],
+  ]
+  const nameSql = read('supabase/migrations/0013_rename_glutathione_names.sql')
+
+  it.each(NAMES)('names %s "%s" in the migration, scoped to that code', (code, name) => {
+    expect(nameSql).toMatch(new RegExp(`set name = '${name}'[^;]*where code = '${code}'`))
+  })
+
+  it.each(NAMES)('names %s "%s" in the bundled fallback', (code, name) => {
+    expect(bundled.get(code)?.name).toBe(name)
+  })
+})

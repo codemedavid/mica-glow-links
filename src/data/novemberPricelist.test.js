@@ -57,6 +57,8 @@ const MISSING_FROM_FALLBACK = ['ELORA', 'BRENI', 'TSM20', 'KPV20', 'VRX-0075', '
 /** Codes a later sheet changed again (migration 0012); the bundle follows the latest sheet. */
 const LATER_CODE = { 'Fuan GTT': 'GTT FUAN', 'Purple GTT': 'GTT PURPLE' }
 const latest = (code) => LATER_CODE[code] ?? code
+/** Names the owner changed afterwards (migration 0013). */
+const LATER_NAME = { 'Purple GTT': 'PURPLE - Glutathione 1500mg' }
 
 const sql = read(PATH)
 const bundled = new Map(products.map((p) => [p.code, p]))
@@ -101,7 +103,7 @@ describe('November 13 price list migration', () => {
 
 describe('November 13 price list — bundled fallback', () => {
   it.each([...NEW_SKUS, ...BACKFILL])('carries $code at the sheet price', (sku) => {
-    expect(bundled.get(latest(sku.code))).toEqual({ ...sku, code: latest(sku.code) })
+    expect(bundled.get(latest(sku.code))).toEqual({ ...sku, code: latest(sku.code), name: LATER_NAME[sku.code] ?? sku.name })
   })
 
   it.each(RENAMES)('answers to the sheet code instead of %s', (from, to) => {

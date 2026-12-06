@@ -10,7 +10,7 @@
 //
 // Kept in step with the GB mini 12/8 sheet (migration 0012): TRXGTTSB, NIASB,
 // SNAP8SB, BBWHITESB and KPV30 added; Fuan GTT -> GTT FUAN, Purple GTT ->
-// GTT PURPLE.
+// GTT PURPLE, named FUAN / PURPLE - Glutathione 1500mg (migration 0013).
 //
 // NS10 is the one price not read straight from that column: the owner
 // confirmed on 2026-08-05 that its 275 is a 5-ampoule pack price.
@@ -110,7 +110,7 @@ export const products = [
   { code: "MT10", name: "Melatonin", spec: "5 mg/vial, 10 vials/kits", vial: 487.5, stock: "out" },
   { code: "DR5", name: "Dermorphin", spec: "5 mg/vial, 10 vials/kits", vial: 520, stock: "out" },
   { code: "GP", name: "GLP-1", spec: "5 mg/vial, 10 vials/kits", vial: 806, stock: "out" },
-  { code: "GTT FUAN", name: "Glutathione", spec: "1500 mg/vial, 10 vials/kits", vial: 617.5, stock: "low" },
+  { code: "GTT FUAN", name: "FUAN - Glutathione 1500mg", spec: "1500 mg/vial, 10 vials/kits", vial: 617.5, stock: "low" },
   { code: "XT100", name: "Botulinum toxin", spec: "100 iu/vial, 10 vial/kits", vial: 1274, stock: "low" },
   { code: "NJ100", name: "NAD+", spec: "100 mg/vial, 10 vials/kits", vial: 390, stock: "in" },
   { code: "NJ500", name: "NAD+", spec: "500 mg/vial, 10 vials/kits", vial: 650, stock: "in" },
@@ -203,7 +203,7 @@ export const products = [
   { code: "DHA20", name: "Dihexa", spec: "20mg x 25 tablets / bottle", vial: 15112.5, stock: "unknown" },
   { code: "DHX5", name: "Dihexa 5mg", spec: "5mg, 10 vials", vial: 478.8, stock: "out" },
   { code: "DHX10", name: "Dihexa 10mg", spec: "10mg, 10 vials", vial: 718.2, stock: "in" },
-  { code: "GTT PURPLE", name: "MICAGLW PURPLE GTT", spec: "1500 mg/vial, 10 vials/kits", vial: 455, stock: "unknown" },
+  { code: "GTT PURPLE", name: "PURPLE - Glutathione 1500mg", spec: "1500 mg/vial, 10 vials/kits", vial: 455, stock: "unknown" },
   { code: "NCTF135HA", name: "135 HA - TOPICAL/ MICRONEEDLING / ID (Intradermal) USE ONLY", spec: "3ml - 0.10fl oz. / VIAL", vial: 477, stock: "in" },
   { code: "SG05", name: "Acne Clearing Treatment Skinbooster (Topical)", spec: "5ml/10vials", vial: 390, stock: "in" },
   { code: "SG06", name: "Periocular Anti-Wrinkle Peptide Serum", spec: "5ml/10vials", vial: 409, stock: "in" },
