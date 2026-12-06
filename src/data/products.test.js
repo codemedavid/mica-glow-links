@@ -117,7 +117,7 @@ describe('August 4 price list — corrections to existing products', () => {
   })
 
   it('renames the Lemon Bottle products, which were mislabelled as HGH', () => {
-    expect(get('LB').name).toMatch(/lemon bottle/i)
+    expect(get('LB10').name).toMatch(/lemon bottle/i)
     expect(get('LB50').name).toMatch(/lemon bottle/i)
   })
 
@@ -128,7 +128,9 @@ describe('August 4 price list — corrections to existing products', () => {
   })
 
   it('renames GTT to Glutathione, which was mislabelled as GLP-1', () => {
-    expect(get('GTT').name).toMatch(/glutathione/i)
+    // GTT became 'Fuan GTT' on the November 13 sheet (migration 0011), then
+    // 'GTT FUAN' on the GB mini 12/8 sheet (migration 0012).
+    expect(get('GTT FUAN').name).toMatch(/glutathione/i)
   })
 
   it('names 5AD by its own strength rather than inheriting 2AD', () => {
@@ -187,7 +189,7 @@ describe('August 25 price list — newly listed products', () => {
     ['PV01', 749, /pdrn pink vitamin/i],
     ['GS01', 899, /glutathione serum/i],
     ['SC01', 899, /stem cell culture/i],
-    ['NBG60 mm', 549, /biotin gummies/i],
+    ['NBG60', 549, /biotin gummies/i],
     ['ORALGTT', 599, /liposomal glutathione/i],
     ['ASMB', 190, /blue algae/i],
     ['ASMBE', 480, /enhanced blue algae/i],
@@ -204,7 +206,7 @@ describe('August 25 price list — newly listed products', () => {
 
 describe('August 25 price list — specs describe packaging, not marketing', () => {
   it.each([
-    ['NBG60 mm', '60 gummies | Good for 1 month'],
+    ['NBG60', '60 gummies | Good for 1 month'],
     ['ORALGTT', '60 mL | 2,000 mg Glutathione'],
   ])('describes %s by what is in the box', (code, spec) => {
     expect(get(code).spec).toBe(spec)
@@ -270,10 +272,12 @@ describe('August 25 price list — stock the sheet now states outright', () => {
 
 describe('August 25 price list — catalogue size', () => {
   // 196 priced rows from the Updated Pricelist sheet, plus the five SG11-SG15
-  // skincare SKUs added September 1. Split out so a future addition moves the
+  // skincare SKUs added September 1, the six 0007/0008 SKUs, the five new SKUs
+  // on the November 13 sheet, the RP226 backfill and the five on the GB mini
+  // 12/8 sheet. Split out so a future addition moves the
   // second number and leaves the sheet's own count as the record it is.
   const AUGUST_25_ROWS = 196
-  const ADDED_SINCE = 5
+  const ADDED_SINCE = 5 + 6 + 5 + 1 + 5
 
   it('carries every priced row from the Updated Pricelist sheet', () => {
     expect(products).toHaveLength(AUGUST_25_ROWS + ADDED_SINCE)

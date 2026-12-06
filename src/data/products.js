@@ -3,6 +3,15 @@
 // Prices are per-vial in PHP, taken from the sheet's "Per vial cost" column.
 // stock: "in" | "low" | "out" | "unknown" — derived from the on-hand columns.
 //
+// Kept in step with the GB 11/13 sheet (migration 0011): DHX5, DHX10, CBL514,
+// Purple GTT and ASMPUR added; SM55 -> SM5, LB -> LB10, GTT -> Fuan GTT,
+// NBG60 mm -> NBG60; and the rows 0007/0008 and the admin page (RP226) added
+// to the live table carried here too, so the fallback matches Supabase.
+//
+// Kept in step with the GB mini 12/8 sheet (migration 0012): TRXGTTSB, NIASB,
+// SNAP8SB, BBWHITESB and KPV30 added; Fuan GTT -> GTT FUAN, Purple GTT ->
+// GTT PURPLE.
+//
 // NS10 is the one price not read straight from that column: the owner
 // confirmed on 2026-08-05 that its 275 is a 5-ampoule pack price.
 
@@ -25,7 +34,7 @@ export const products = [
   { code: "WA3", name: "Phosphate Buffered Saline 3ml - topical use / one-time inject use for botox", spec: "3 ml/vial, 10 vials/kits", vial: 45.5, stock: "in" },
   { code: "WA10", name: "Phosphate Buffered Saline 10ml - topical use / one-time inject use for botox", spec: "10 ml/vial, 10 vials/kits", vial: 58.5, stock: "in" },
   { code: "SM2", name: "Semaglutide", spec: "2 mg/vial，10vial/kit", vial: 526.5, stock: "out" },
-  { code: "SM55", name: "Semaglutide", spec: "5 mg/vial，10vial/kit", vial: 539.5, stock: "out" },
+  { code: "SM5", name: "Semaglutide", spec: "5 mg/vial，10vial/kit", vial: 539.5, stock: "out" },
   { code: "SM10", name: "Semaglutide", spec: "10 mg/vial，10vial/kit", vial: 591.5, stock: "low" },
   { code: "SM15", name: "Semaglutide", spec: "15 mg/vial，10vial/kit", vial: 682.5, stock: "out" },
   { code: "SM20", name: "Semaglutide", spec: "15 mg/vial，10vial/kit", vial: 799.5, stock: "out" },
@@ -84,6 +93,7 @@ export const products = [
   { code: "IG1", name: "IGF-1", spec: "1 mg/vial, 10 vials/kits", vial: 1378, stock: "out" },
   { code: "TSM5", name: "Tesamorelin", spec: "5 mg/vial, 10 vials/kits", vial: 812.5, stock: "low" },
   { code: "TSM10", name: "Tesamorelin", spec: "10 mg/vial, 10 vials/kits", vial: 1397.5, stock: "in" },
+  { code: "TSM20", name: "Tesamorelin 20mg", spec: "20 mg/vial, 10 vials/kits", vial: 2679.9, stock: "unknown" },
   { code: "HX5", name: "Hexarelin Acetate", spec: "10 mg/vial, 10 vials/kits", vial: 747.5, stock: "out" },
   { code: "CU50", name: "GHK-CU", spec: "50 mg/vial, 10 vials/kits", vial: 357.5, stock: "low" },
   { code: "CU100", name: "GHK-CU", spec: "100 mg/vial, 10 vials/kits", vial: 422.5, stock: "in" },
@@ -100,7 +110,7 @@ export const products = [
   { code: "MT10", name: "Melatonin", spec: "5 mg/vial, 10 vials/kits", vial: 487.5, stock: "out" },
   { code: "DR5", name: "Dermorphin", spec: "5 mg/vial, 10 vials/kits", vial: 520, stock: "out" },
   { code: "GP", name: "GLP-1", spec: "5 mg/vial, 10 vials/kits", vial: 806, stock: "out" },
-  { code: "GTT", name: "Glutathione", spec: "1500 mg/vial, 10 vials/kits", vial: 617.5, stock: "low" },
+  { code: "GTT FUAN", name: "Glutathione", spec: "1500 mg/vial, 10 vials/kits", vial: 617.5, stock: "low" },
   { code: "XT100", name: "Botulinum toxin", spec: "100 iu/vial, 10 vial/kits", vial: 1274, stock: "low" },
   { code: "NJ100", name: "NAD+", spec: "100 mg/vial, 10 vials/kits", vial: 390, stock: "in" },
   { code: "NJ500", name: "NAD+", spec: "500 mg/vial, 10 vials/kits", vial: 650, stock: "in" },
@@ -118,6 +128,8 @@ export const products = [
   { code: "MDT10", name: "Mazdutide", spec: "10 mg/vial, 10 vials/kits", vial: 1592.5, stock: "out" },
   { code: "KPV5", name: "KPV", spec: "5 mg/vial, 10 vials/kits", vial: 455, stock: "in" },
   { code: "KPV10", name: "KPV", spec: "10 mg/vial, 10 vials/kits", vial: 585, stock: "low" },
+  { code: "KPV20", name: "KPV 20mg", spec: "20 mg/vial, 10 vials/kits", vial: 882, stock: "in" },
+  { code: "KPV30", name: "KPV 30mg", spec: "30 mg/vial, 10 vials/kits", vial: 1196, stock: "unknown" },
   { code: "LC120", name: "Lipo-C", spec: "10 ml/vial, 10 vials/kits", vial: 682.5, stock: "low" },
   { code: "LC216", name: "Lipo-C with vitamins B12", spec: "10 ml/vial, 10 vials/kits", vial: 682.5, stock: "in" },
   { code: "LC600", name: "L-Carnitine 600mg", spec: "10 ml/vial, 10 vials/kits", vial: 760.5, stock: "low" },
@@ -133,7 +145,7 @@ export const products = [
   { code: "H10", name: "HGH 191AA (Somatropin)", spec: "10 iu, 10 vials", vial: 520, stock: "out" },
   { code: "H15", name: "HGH 191AA (Somatropin)", spec: "15 iu, 10 vials", vial: 650, stock: "out" },
   { code: "FR5", name: "HGH Fragment 176-191", spec: "5 mg, 10 vials", vial: 741, stock: "out" },
-  { code: "LB", name: "10ML Lemon Bottle", spec: "10 ml, 10 bottles/kit", vial: 617.5, stock: "in" },
+  { code: "LB10", name: "10ML Lemon Bottle", spec: "10 ml, 10 bottles/kit", vial: 617.5, stock: "in" },
   { code: "LB50", name: "50ML Lemon Bottle", spec: "50 ml, 10 bottles/kit", vial: 1170, stock: "low" },
   { code: "VIP5", name: "Vasoactive Intestinal Peptide", spec: "5 mg/vial, 10 vials/kits", vial: 715, stock: "low" },
   { code: "VIP10", name: "Vasoactive Intestinal Peptide", spec: "10 mg/vial, 10 vials/kits", vial: 1137.5, stock: "out" },
@@ -174,6 +186,12 @@ export const products = [
   { code: "MICABLEND 3.0", name: "GHKCu 100mg + KPV 20mg", spec: "120mg, 10 vials", vial: 1365, stock: "in" },
   { code: "RETALIDE", name: "Retatrutide 30mg + Cagrilintide 5mg", spec: "35mg, 10 vials", vial: 2606.5, stock: "in" },
   { code: "MICABLEND70", name: "Tirzepatide 60mg + Cagrilintide 10mg", spec: "70mg, 10 vials", vial: 2730, stock: "unknown" },
+  { code: "ELORA", name: "Eloralintide 10mg", spec: "10mg, 10 vials", vial: 975, stock: "unknown" },
+  { code: "BRENI", name: "Brenipatide 10mg (Once per month shot)", spec: "10mg, 10 vials", vial: 1463.2, stock: "unknown" },
+  { code: "VRX-0075", name: "VRX-0075 10mg", spec: "10mg per vial, 10 vials", vial: 1600, stock: "unknown" },
+  { code: "KLOTHO", name: "KLOTHO 10mg", spec: "10mg per vial, 10 vials", vial: 1726, stock: "unknown" },
+  { code: "RP226", name: "Relaxation PM Blend", spec: null, vial: 755, stock: "in" },
+  { code: "CBL514", name: "CBL-514 20mg", spec: "20mg per vial, 10 vials", vial: 1300, stock: "low" },
   { code: "NXA30", name: "NA SEMAX AMIDATE", spec: "30mg, 10 vials", vial: 1547, stock: "out" },
   { code: "NSK30", name: "NA SELANK AMIDATE", spec: "30mg, 10 vials", vial: 1547, stock: "out" },
   { code: "PDRNSerum", name: "Pure PDRN Serum form 10 days use", spec: "PDRN Pink 10 Days Serum (1.5ml x 10ea)/box", vial: 345, stock: "low" },
@@ -183,6 +201,9 @@ export const products = [
   { code: "SG04", name: "Pink Hyaluronic Acid Essence(Topical)", spec: "Contains PDRN, Hyaluronic Acid, Tranexamic Acid, B12, 3ml/10vials", vial: 390, stock: "in" },
   { code: "NS10", name: "For Nasal Spray use - 0.9% Sodium Chloride Injection", spec: "10 mL ampoule, 0.9% (90 mg per 10 mL), 5 ampoules/pack", vial: 55, stock: "in" },
   { code: "DHA20", name: "Dihexa", spec: "20mg x 25 tablets / bottle", vial: 15112.5, stock: "unknown" },
+  { code: "DHX5", name: "Dihexa 5mg", spec: "5mg, 10 vials", vial: 478.8, stock: "out" },
+  { code: "DHX10", name: "Dihexa 10mg", spec: "10mg, 10 vials", vial: 718.2, stock: "in" },
+  { code: "GTT PURPLE", name: "MICAGLW PURPLE GTT", spec: "1500 mg/vial, 10 vials/kits", vial: 455, stock: "unknown" },
   { code: "NCTF135HA", name: "135 HA - TOPICAL/ MICRONEEDLING / ID (Intradermal) USE ONLY", spec: "3ml - 0.10fl oz. / VIAL", vial: 477, stock: "in" },
   { code: "SG05", name: "Acne Clearing Treatment Skinbooster (Topical)", spec: "5ml/10vials", vial: 390, stock: "in" },
   { code: "SG06", name: "Periocular Anti-Wrinkle Peptide Serum", spec: "5ml/10vials", vial: 409, stock: "in" },
@@ -204,15 +225,16 @@ export const products = [
   { code: "PV01", name: "PDRN Pink Vitamin Glow Boosting Ampoule", spec: null, vial: 749, stock: "unknown" },
   { code: "GS01", name: "Glutathione Serum Ampoules", spec: null, vial: 899, stock: "unknown" },
   { code: "SC01", name: "Whitening Stem Cell Culture", spec: null, vial: 899, stock: "unknown" },
-  { code: "NBG60 mm", name: "NAD+ + BIOTIN GUMMIES", spec: "60 gummies | Good for 1 month", vial: 549, stock: "in" },
+  { code: "NBG60", name: "NAD+ + BIOTIN GUMMIES", spec: "60 gummies | Good for 1 month", vial: 549, stock: "in" },
   { code: "ORALGTT", name: "LIPOSOMAL GLUTATHIONE", spec: "60 mL | 2,000 mg Glutathione", vial: 599, stock: "in" },
-  { code: "ASMB", name: "Blue Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 190, stock: "unknown" },
-  { code: "ASMBE", name: "Enhanced Blue Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 480, stock: "unknown" },
-  { code: "ASMBN", name: "Brown Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
-  { code: "ASMG", name: "Green Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 120, stock: "unknown" },
-  { code: "ASMPNK", name: "Pink Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
-  { code: "ASMW", name: "White Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
-  { code: "ASMBLK", name: "Black Algae Sponge Microneedles", spec: "10 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
+  { code: "ASMB", name: "Blue Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 190, stock: "unknown" },
+  { code: "ASMBE", name: "Enhanced Blue Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 480, stock: "unknown" },
+  { code: "ASMBN", name: "Brown Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
+  { code: "ASMG", name: "Green Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 120, stock: "unknown" },
+  { code: "ASMPNK", name: "Pink Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
+  { code: "ASMW", name: "White Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
+  { code: "ASMBLK", name: "Black Algae Sponge Microneedles", spec: "5 pairs for a box or Pair of 5mL", vial: 250, stock: "unknown" },
+  { code: "ASMPUR", name: "Purple Algae Microneedle", spec: "5 pairs for a box or Pair of 5mL", vial: 310, stock: "unknown" },
 
   // Added September 1. Specs are the packaging line from the price list, not
   // the sales copy; stock is unknown because the sheet leaves those columns blank.
@@ -220,5 +242,12 @@ export const products = [
   { code: "SG12", name: "Dark Spot Brightening Cream", spec: "35 mL Tube", vial: 499, stock: "unknown" },
   { code: "SG13", name: "Rejuvenating Solution Serum", spec: "10ml x 5 vials", vial: 699, stock: "unknown" },
   { code: "SG14", name: "Microbiome Radiance Ampoule", spec: "7ml x 5 Ampoules", vial: 649, stock: "unknown" },
-  { code: "SG15", name: "Kojic Acid Brightening Cream", spec: "50.7grams tube", vial: 499, stock: "unknown" },
+  { code: "SG15", name: "Kojic Acid Brightening Cream", spec: "56.7grams tube", vial: 499, stock: "unknown" },
+
+  // Added December 6 (GB mini 12/8 sheet, migration 0012). Stock is unknown:
+  // both on-hand columns are blank for these rows.
+  { code: "TRXGTTSB", name: "Tranexamic Acid+Glutathione Skin Booster Serum 5mL with silicone nozzle applicator", spec: "5mL /vial, 10 vials/kits", vial: 288, stock: "unknown" },
+  { code: "NIASB", name: "Niacinamide Skin Booster Serum 5mL with silicone nozzle applicator", spec: "5mL /vial, 10 vials/kits", vial: 288, stock: "unknown" },
+  { code: "SNAP8SB", name: "Snap-8 Skin Booster Serum 5mL with silicone nozzle applicator", spec: "5mL /vial, 10 vials/kits", vial: 288, stock: "unknown" },
+  { code: "BBWHITESB", name: "BB White Serum 5mL with silicone nozzle applicator", spec: "5mL /vial, 10 vials/kits", vial: 288, stock: "unknown" },
 ]

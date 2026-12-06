@@ -78,8 +78,11 @@ describe('September 1 new-SKU migration', () => {
   })
 
   it('adds the same five SKUs to the bundled catalogue, so the fallback agrees', () => {
+    // The November 13 sheet corrected SG15 to a 56.7 g tube (migration 0011);
+    // the bundle follows the latest sheet, 0006 keeps what it originally ran.
+    const LATER_SPEC = { SG15: '56.7grams tube' }
     const bundled = new Map(products.map((p) => [p.code, p]))
-    const mismatched = NEW_SKUS.filter((p) => {
+    const mismatched = NEW_SKUS.map((p) => ({ ...p, spec: LATER_SPEC[p.code] ?? p.spec })).filter((p) => {
       const row = bundled.get(p.code)
       return (
         row?.name !== p.name ||

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync, existsSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { products } from './products'
+import { read, replayCatalogue } from '../test/catalogueMigrations'
 
 /**
  * Journey: As the shop owner, I want the price list I upload to reach the live
@@ -22,28 +23,24 @@ const PATH = 'supabase/migrations/0005_sync_august_25_pricelist.sql'
  * later dated migration adding SKUs has to be read too, with later files winning
  * on a shared code exactly as their upserts do.
  */
-const CATALOGUE = [PATH, 'supabase/migrations/0006_add_september_1_skus.sql']
+const CATALOGUE = [
+  PATH,
+  'supabase/migrations/0006_add_september_1_skus.sql',
+  'supabase/migrations/0007_add_elora_breni_skus.sql',
+  'supabase/migrations/0008_add_october_pricelist_skus.sql',
+  'supabase/migrations/0011_sync_november_13_pricelist.sql',
+  'supabase/migrations/0012_sync_december_pricelist.sql',
+]
 
 describe('August 25 Supabase sync migration', () => {
   it('exists, so the live catalogue is updated and not just the fallback', () => {
     expect(existsSync(PATH)).toBe(true)
   })
 
-  const read = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
   const sql = read(PATH)
 
-  const unquote = (v) => (v === 'null' ? null : v.slice(1, -1).replace(/''/g, "'"))
-
-  /** Row shape: ('CODE', 'name', spec, price, 'stock', category) */
-  const parse = (source) =>
-    [...source.matchAll(
-      /^\s*\('((?:[^']|'')*)',\s*'(?:[^']|'')*',\s*(null|'(?:[^']|'')*'),\s*([\d.]+),\s*'(in|low|out|unknown)'\s*(?:,[^)]*)?\)/gm
-    )].map((m) => [
-      m[1].replace(/''/g, "'"),
-      { spec: unquote(m[2]), vial: Number(m[3]), stock: m[4] },
-    ])
-
-  const rows = new Map(CATALOGUE.flatMap((file) => parse(read(file))))
+  // Inserts, renames and spec fixes replayed in order, later files winning.
+  const rows = replayCatalogue(CATALOGUE)
 
   it('carries every product in the bundled catalogue', () => {
     const missing = products.filter((p) => !rows.has(p.code)).map((p) => p.code)
