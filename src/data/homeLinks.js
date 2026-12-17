@@ -2,6 +2,7 @@ export const COMMUNITY_URL = 'https://t.me/+YqOUF5FOwK9jNDE9'
 export const MASTERCLASS_URL =
   'https://docs.google.com/document/d/13ZxEBVB8vavnWMsOn0btVwSt4k2tV45v/edit'
 export const CONSULTATION_URL = 'https://nowserving.seriousmd.com/doctor/andrei-francis-flandes'
+export const VR_JONINA_STORE_URL = 'https://vrjonina.pepweb.store'
 
 export const groupBuyLink = {
   id: 'group-buy',
@@ -127,6 +128,16 @@ export const adminLinks = [
   { id: 'admin-glia', title: 'Admin Glia', href: 'https://api.whatsapp.com/send?phone=639062364792' },
   { id: 'admin-james', title: 'Admin James', href: 'https://api.whatsapp.com/send?phone=639054620846' },
   { id: 'admin-jonina', title: 'Admin Jonina', href: 'https://api.whatsapp.com/send?phone=639058429200' },
+  // attachTo: shown inside that admin's row on the homepage rather than as a
+  // row of its own; still edited and hidden separately from the admin page.
+  {
+    id: 'vr-jonina-store',
+    title: 'Verified Reseller Jonina',
+    desc: 'vrjonina · On-hand orders',
+    href: VR_JONINA_STORE_URL,
+    attachTo: 'admin-jonina',
+    adminDesc: 'On-hand order store, shown inside the Admin Jonina row.',
+  },
   { id: 'admin-danica', title: 'Admin Danica', href: 'https://api.whatsapp.com/send?phone=639302121321' },
 ]
 
@@ -193,11 +204,12 @@ export const homeControls = [
         adminDesc: 'The dropdown button for WhatsApp admins.',
         canEditHref: false,
       },
-      ...adminLinks.map(({ id, title, href }) => ({
+      ...adminLinks.map(({ id, title, desc, href, attachTo, adminDesc }) => ({
         id,
         title,
-        desc: 'Individual WhatsApp admin contact.',
+        desc: attachTo ? desc : 'Individual WhatsApp admin contact.',
         href,
+        ...(adminDesc && { adminDesc }),
         canEditHref: true,
       })),
     ],
@@ -251,4 +263,22 @@ export function mergeCustomAdminLinks(links, customLinks = []) {
     .map(({ id, title, href }) => ({ id, title, href, isCustom: true }))
 
   return [...links, ...added]
+}
+
+/**
+ * Folds store links (those with attachTo) into the admin row they belong to,
+ * as that row's `stores`. A store whose admin is not in the list is dropped,
+ * so it never shows up as a contact row on its own.
+ *
+ * @param {Array<{id: string, attachTo?: string}>} links
+ */
+export function attachStoreLinks(links) {
+  const stores = links.filter((link) => link.attachTo)
+
+  return links
+    .filter((link) => !link.attachTo)
+    .map((link) => {
+      const own = stores.filter((store) => store.attachTo === link.id)
+      return own.length > 0 ? { ...link, stores: own } : link
+    })
 }

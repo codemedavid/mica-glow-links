@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   CUSTOM_LINK_GROUPS,
   adminLinks,
+  attachStoreLinks,
   linkGroups,
   mergeCustomAdminLinks,
   mergeCustomLinks,
@@ -89,5 +90,58 @@ describe('mergeCustomAdminLinks — extra WhatsApp admins', () => {
       href: 'https://wa.me/63900',
       isCustom: true,
     })
+  })
+})
+
+/**
+ * Journey: As a customer who wants stock that ships now, I want Jonina's
+ * on-hand order store inside her "Admin / VR Jonina" contact, and to know that
+ * "VR" means she is a Verified Reseller, so that I order from the real store.
+ */
+describe('VR Jonina on-hand order store', () => {
+  const store = () => adminLinks.find((link) => link.id === 'vr-jonina-store')
+
+  it('belongs to the Admin Jonina contact', () => {
+    expect(store().attachTo).toBe('admin-jonina')
+  })
+
+  it('points to the VR Jonina store', () => {
+    expect(store().href).toBe('https://vrjonina.pepweb.store')
+  })
+
+  it('is labelled Verified Reseller Jonina, with the vrjonina store name and on-hand orders', () => {
+    expect(store().title).toBe('Verified Reseller Jonina')
+    expect(store().desc).toMatch(/vrjonina/i)
+    expect(store().desc).toMatch(/on-hand orders/i)
+  })
+})
+
+describe('attachStoreLinks — folding a store into its admin row', () => {
+  it('moves the store into its admin and drops it as a row of its own', () => {
+    const rows = attachStoreLinks(adminLinks)
+    const jonina = rows.find((row) => row.id === 'admin-jonina')
+
+    expect(rows.map((row) => row.id)).not.toContain('vr-jonina-store')
+    expect(jonina.stores.map((link) => link.id)).toEqual(['vr-jonina-store'])
+  })
+
+  it('leaves admins without a store untouched', () => {
+    const rows = attachStoreLinks(adminLinks)
+
+    expect(rows.find((row) => row.id === 'admin-phoebe')).toEqual(
+      adminLinks.find((link) => link.id === 'admin-phoebe')
+    )
+  })
+
+  it('drops a store whose admin is hidden instead of showing it alone', () => {
+    const withoutJonina = adminLinks.filter((link) => link.id !== 'admin-jonina')
+
+    expect(attachStoreLinks(withoutJonina).map((row) => row.id)).not.toContain('vr-jonina-store')
+  })
+
+  it('does not change the links it was given', () => {
+    attachStoreLinks(adminLinks)
+
+    expect(adminLinks.find((link) => link.id === 'admin-jonina').stores).toBeUndefined()
   })
 })

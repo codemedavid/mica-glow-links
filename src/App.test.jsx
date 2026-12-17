@@ -147,3 +147,41 @@ describe('COA notice', () => {
     expect(screen.queryByText(/janoshik/i)).not.toBeInTheDocument()
   })
 })
+
+/**
+ * Journey: As a customer, I want Admin Jonina's contact card to also offer
+ * her on-hand order store, explained as a Verified Reseller store, without a
+ * separate row in the Contact dropdown.
+ */
+describe('VR Jonina on-hand order store link', () => {
+  beforeEach(() => {
+    window.location.hash = ''
+    render(<App />)
+  })
+
+  const storeLink = () => screen.getByRole('link', { name: /verified reseller jonina/i })
+
+  it('sits inside the Admin Jonina card, next to her WhatsApp link', () => {
+    const whatsapp = screen.getByRole('link', { name: /admin jonina/i })
+
+    expect(storeLink().closest('.home-admin-combo')).toBe(whatsapp.closest('.home-admin-combo'))
+    expect(storeLink().closest('.home-admin-combo')).not.toBeNull()
+  })
+
+  it('opens the store in a new tab without leaking the opener', () => {
+    expect(storeLink()).toHaveAttribute('href', 'https://vrjonina.pepweb.store')
+    expect(storeLink()).toHaveAttribute('target', '_blank')
+    expect(storeLink()).toHaveAttribute('rel', expect.stringContaining('noopener'))
+  })
+
+  it('names the vrjonina store under the Verified Reseller Jonina label', () => {
+    expect(storeLink()).toHaveTextContent(/verified reseller jonina/i)
+    expect(storeLink()).toHaveTextContent(/vrjonina/i)
+  })
+
+  it('is not listed as a separate contact row', () => {
+    const rows = document.querySelectorAll('.home-admin-menu-inner > *')
+
+    expect(rows).toHaveLength(5)
+  })
+})

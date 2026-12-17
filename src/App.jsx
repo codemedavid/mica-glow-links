@@ -9,6 +9,7 @@ import {
 } from './data/settingsRepository'
 import {
   adminLinks,
+  attachStoreLinks,
   applyAdminLinkOverrides,
   applyGroupOverrides,
   applyLinkOverride,
@@ -131,7 +132,9 @@ function App() {
       links: group.links.filter((link) => isLinkVisible(link.id)),
     }))
     .filter((group) => group.links.length > 0)
-  const visibleAdminLinks = effectiveAdminLinks.filter((admin) => isLinkVisible(admin.id))
+  const visibleAdminLinks = attachStoreLinks(
+    effectiveAdminLinks.filter((admin) => isLinkVisible(admin.id))
+  )
   const showContactAdmin = isLinkVisible('contact-admin') && visibleAdminLinks.length > 0
 
   const handleRipple = (e) => {
@@ -313,21 +316,49 @@ function App() {
                     </button>
                     <div className={`home-admin-menu ${isAdminOpen ? 'open' : ''}`}>
                       <div className="home-admin-menu-inner">
-                        {visibleAdminLinks.map((admin) => (
-                          <a
-                            key={admin.id}
-                            id={admin.id}
-                            className="home-admin-link"
-                            href={admin.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={handleRipple}
-                          >
-                            <span className="home-admin-icon" aria-hidden="true">📱</span>
-                            <span className="home-admin-name">{admin.title}</span>
-                            <span className="home-link-chevron" aria-hidden="true">›</span>
-                          </a>
-                        ))}
+                        {visibleAdminLinks.map((admin) => {
+                          const whatsappLink = (
+                            <a
+                              key={admin.id}
+                              id={admin.id}
+                              className="home-admin-link"
+                              href={admin.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={handleRipple}
+                            >
+                              <span className="home-admin-icon" aria-hidden="true">📱</span>
+                              <span className="home-admin-name">{admin.title}</span>
+                              <span className="home-link-chevron" aria-hidden="true">›</span>
+                            </a>
+                          )
+
+                          if (!admin.stores) return whatsappLink
+
+                          return (
+                            <div className="home-admin-combo" key={admin.id}>
+                              {whatsappLink}
+                              {admin.stores.map((store) => (
+                                <a
+                                  key={store.id}
+                                  id={store.id}
+                                  className="home-admin-store"
+                                  href={store.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={handleRipple}
+                                >
+                                  <span className="home-admin-icon" aria-hidden="true">🛍️</span>
+                                  <span className="home-admin-name">
+                                    {store.title}
+                                    {store.desc && <span className="home-admin-desc">{store.desc}</span>}
+                                  </span>
+                                  <span className="home-link-chevron" aria-hidden="true">›</span>
+                                </a>
+                              ))}
+                            </div>
+                          )
+                        })}
                       </div>
                     </div>
                   </div>

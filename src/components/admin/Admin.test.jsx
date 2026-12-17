@@ -3,6 +3,10 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Admin } from './Admin'
 
+// user.type() sends one keystroke at a time; tests that type whole URLs into
+// the Links tab run close to vitest's 5s default, so they get more headroom.
+const TYPING_TEST_TIMEOUT_MS = 15_000
+
 /**
  * Journeys:
  *  - As the shop owner, I want to sign in to the admin page with my email and
@@ -363,7 +367,7 @@ describe('Admin — link visibility', () => {
       )
     )
     expect(await screen.findByRole('status')).toHaveTextContent(/details saved/i)
-  })
+  }, TYPING_TEST_TIMEOUT_MS)
 })
 
 describe('Admin — adding links', () => {
@@ -420,7 +424,7 @@ describe('Admin — adding links', () => {
     )
     expect(await screen.findByRole('status')).toHaveTextContent(/link added/i)
     expect(within(groupSection('SHOP')).getByDisplayValue('Restock form')).toBeVisible()
-  })
+  }, TYPING_TEST_TIMEOUT_MS)
 
   it('refuses a link without a usable URL and saves nothing', async () => {
     const { user, client } = setup({ session: SESSION })
@@ -473,7 +477,7 @@ describe('Admin — adding links', () => {
         { onConflict: 'key' }
       )
     )
-  })
+  }, TYPING_TEST_TIMEOUT_MS)
 
   it('removes an added link after the owner confirms', async () => {
     const { user, client } = setup({

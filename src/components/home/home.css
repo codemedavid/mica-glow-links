@@ -329,6 +329,77 @@
   flex: 1;
 }
 
+.home-admin-combo {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  background: rgba(34, 21, 64, 0.5);
+  overflow: hidden;
+  transition: border-color 200ms var(--home-ease);
+}
+
+.home-admin-combo:hover,
+.home-admin-combo:focus-within {
+  border-color: var(--home-border-hover);
+}
+
+.home-admin-combo > .home-admin-link {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-admin-combo > .home-admin-link:hover,
+.home-admin-combo > .home-admin-link:focus-visible {
+  background: var(--home-card-hover);
+}
+
+.home-admin-store {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 8px 16px 8px 22px;
+  border-top: 1px dashed var(--home-border);
+  text-decoration: none;
+  color: var(--home-title);
+  font-size: 13.5px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: background 200ms var(--home-ease);
+}
+
+.home-admin-store:hover,
+.home-admin-store:focus-visible {
+  background: var(--home-card-hover);
+  outline: none;
+}
+
+.home-admin-store .home-admin-icon {
+  flex: none;
+  font-size: 16px;
+}
+
+.home-admin-store .home-admin-name {
+  flex: 1;
+}
+
+.home-admin-store .home-admin-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--home-muted);
+}
+
+.home-admin-store .home-link-chevron {
+  font-size: 15px;
+}
+
 .home-admin-link .home-link-chevron {
   font-size: 15px;
 }
@@ -368,6 +439,8 @@
 
   .home-link,
   .home-admin-link,
+  .home-admin-store,
+  .home-admin-combo,
   .home-admin-menu,
   .home-link-chevron {
     transition: none;
